@@ -1,32 +1,31 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
-
-import array_api_extra as xpx
 import numpy as np
+import scipy.stats as ss
 from numpy.random import Generator
 from tjax import NumpyIntegralArray, NumpyRealArray, Shape
 
 from .base import ScipyDiscreteDistribution
 
 
-@dataclass
 class ScipyCategorical(ScipyDiscreteDistribution):
-    probabilities: NumpyRealArray
+    """A categorical distribution with one-hot observations.
+
+    It is a multinomial distribution with a single trial, so that scipy rather than this module
+    computes the mass function, samples, and entropy.
+    """
+
+    def __init__(self, probabilities: NumpyRealArray) -> None:
+        super().__init__()
+        self.shape = probabilities.shape[:-1]
+        self.distribution = ss.multinomial(1, probabilities)
 
     def pmf(self, x: NumpyIntegralArray) -> NumpyRealArray:
-        return np.sum(x * self.probabilities, axis=-1)
+        return np.asarray(self.distribution.pmf(x))
 
     def sample(self, shape: Shape = (), *, rng: Generator | None = None) -> NumpyIntegralArray:
-        rng = np.random.default_rng() if rng is None else rng
-        cdf = np.cumsum(self.probabilities, axis=-1)
-        uniforms = rng.random(shape + self.probabilities.shape[:-1])
-        categories = np.sum(uniforms[..., np.newaxis] > cdf, axis=-1)
-        return xpx.one_hot(  # pyrefly: ignore [bad-return]
-            categories,  # pyrefly: ignore [bad-argument-type]  # ty: ignore[invalid-argument-type]
-            self.probabilities.shape[-1],
-            dtype=np.int64,
-        )  # ty: ignore[invalid-explicit-return]
+        # rvs takes a NumPy-style size, which includes the batch shape.
+        return self.distribution.rvs(size=shape + self.shape, random_state=rng)
 
     def entropy(self) -> NumpyRealArray:
-        return -np.sum(self.probabilities * np.log(self.probabilities), axis=-1)
+        return np.asarray(self.distribution.entropy())
