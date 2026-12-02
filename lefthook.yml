@@ -11,7 +11,7 @@ pre-commit:
       stage_fixed: true
     - name: ty
       glob: "*.py"
-      run: uv run ty check {staged_files}
+      run: uv run ty check
     - name: pyproject-fmt
       glob: "pyproject.toml"
       run: uv run pyproject-fmt {staged_files} || uv run pyproject-fmt --check {staged_files}
