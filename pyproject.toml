@@ -141,4 +141,6 @@ project-includes = [ "tests/**/*.py*" ]
 include = [ "tests" ]
 
 [tool.pytest]
+addopts = [ "-ra" ]
+strict = true
 testpaths = [ "tests" ]
