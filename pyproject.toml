@@ -65,7 +65,7 @@ dev = [
   "ruff>=0.17.1",
   "rumdl>=0.3",
   "scipy>=1.16.1",
-  "scipy-stubs>=1.15",
+  "scipy-stubs>=1.16.1",
   "taplo>=0.9",
   "ty>=1",
 ]

@@ -494,9 +494,9 @@ dev = [
     { name = "ruff", specifier = ">=0.17.1" },
     { name = "rumdl", specifier = ">=0.3" },
     { name = "scipy", specifier = ">=1.16.1" },
-    { name = "scipy-stubs", specifier = ">=1.15" },
+    { name = "scipy-stubs", specifier = ">=1.16.1" },
     { name = "taplo", specifier = ">=0.9" },
-    { name = "ty", specifier = ">=1.0" },
+    { name = "ty", specifier = ">=1" },
 ]
 
 [[package]]
