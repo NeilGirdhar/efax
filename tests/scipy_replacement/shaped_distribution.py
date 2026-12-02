@@ -85,10 +85,11 @@ class ShapedDistribution[T: AnyScipy]:
         retval = np.empty(x.shape, dtype=self.real_dtype)
         for i in np.ndindex(*self.shape):
             this_object = cast("T", self.objects[i])
-            if not hasattr(this_object, "pmf"):
+            pmf = getattr(this_object, "pmf", None)
+            if pmf is None:
                 raise NotImplementedError
             for j in np.ndindex(*x.shape[self.ndim :]):
-                value = this_object.pmf(x[*i, *j])
+                value = pmf(x[*i, *j])
                 retval[*i, *j] = value
         return retval
 
