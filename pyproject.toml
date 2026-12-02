@@ -94,7 +94,6 @@ lint.ignore = [
   "missing-todo-link",
   "missing-trailing-comma",
   "no-self-use",
-  "pandas-use-of-dot-at",
   "parenthesize-chained-operators",
   "typing-only-first-party-import",
   "typing-only-standard-library-import",
@@ -108,7 +107,6 @@ lint.ignore = [
   "unused-class-method-argument",
   "unused-function-argument",
   "unused-method-argument",
-  "unused-static-method-argument"
 ]
 lint.flake8-errmsg.max-string-length = 40
 lint.flake8-import-conventions.extend-aliases."jax.numpy" = "jnp"
