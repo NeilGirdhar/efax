@@ -140,6 +140,9 @@ project-includes = [ "tests/**/*.py*" ]
 pythonVersion = "3.13"
 include = [ "tests" ]
 
+[tool.ty]
+rules.missing-type-argument = "error"
+
 [tool.pytest]
 addopts = [ "-ra" ]
 filterwarnings = [ "error" ]
