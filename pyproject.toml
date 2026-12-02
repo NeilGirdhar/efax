@@ -22,7 +22,7 @@ license = "Apache-2.0"
 license-files = [ "LICENSE" ]
 maintainers = [ { name = "Neil Girdhar", email = "mistersheik@gmail.com" } ]
 authors = [ { name = "Neil Girdhar", email = "mistersheik@gmail.com" } ]
-requires-python = ">=3.13,<3.16"
+requires-python = ">=3.13"
 classifiers = [
   "Development Status :: 5 - Production/Stable",
   "Intended Audience :: Developers",
