@@ -140,5 +140,6 @@ include = [ "tests" ]
 
 [tool.pytest]
 addopts = [ "-ra" ]
+filterwarnings = [ "error" ]
 strict = true
 testpaths = [ "tests" ]
