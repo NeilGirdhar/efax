@@ -33,6 +33,12 @@ jobs:
       - name: Check that the hooks changed nothing
         run: git diff --exit-code HEAD
 
+      - name: Pyright
+        run: uv run --locked pyright
+
+      - name: Pyrefly
+        run: uv run --locked pyrefly check
+
   test:
     name: Test (Python ${{ matrix.python-version }})
     runs-on: ubuntu-latest

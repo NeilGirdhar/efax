@@ -133,9 +133,11 @@ lint.pylint.max-args = 8
 lint.preview = true
 
 [tool.pyrefly]
+python-version = "3.13"
 project-includes = [ "tests/**/*.py*" ]
 
 [tool.pyright]
+pythonVersion = "3.13"
 include = [ "tests" ]
 
 [tool.pytest]
