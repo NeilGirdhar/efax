@@ -6,5 +6,7 @@ reflow = true
 
 [global]
 editorconfig = true
-exclude = [".claude"]
-force_exclude = true
+
+[per-file-ignores]
+# A CLAUDE.md that only imports AGENTS.md has no heading.
+"CLAUDE.md" = ["MD041"]
