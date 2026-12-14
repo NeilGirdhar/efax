@@ -72,7 +72,7 @@ def test_ep_from_cf(distribution_info: DistributionInfo, generator: Generator) -
         # (e.g. WeibullNP requires concentration as a fixed parameter).
         try:
             ep = expectation_parameters_from_characteristic_function(t, cf)
-        except Exception as e:  # ruff:ignore[blind-except]
+        except Exception as e:  # ruff:ignore[catch-exception-or-base-exception]
             pytest.skip(f"{nat_cls.__name__}: OLS inversion failed: {e}")
 
         _, ep_flat = Flattener.flatten(ep, mapped_to_plane=False)
